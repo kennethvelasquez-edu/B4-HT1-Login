@@ -20,7 +20,7 @@ public class User {
     public User(){
         
     }
-
+    
     public User(String idUser, String email, String name, String lastname, String password, String user) {
         this.idUser = idUser;
         this.email = email;
@@ -30,14 +30,13 @@ public class User {
         this.user = user;
     }
 
-    public User(String idUser, String email, String name, String lastname, String user) {
-        this.idUser = idUser;
+    public User(String password, String email, String name, String lastname, String user) {
+        this.password = password;
         this.email = email;
         this.name = name;
         this.lastname = lastname;
         this.user = user;
     }
-    
 
     public String getIdUser() {
         return idUser;

@@ -7,14 +7,15 @@ package org.kennethvelasquez.system.repository;
 import java.sql.CallableStatement;
 import org.kennethvelasquez.system.config.ConexionDB;
 import org.kennethvelasquez.system.model.User;
-public class UserRepository 
-        implements UserInterface{
+import java.sql.SQLException;
+
+public class UserRepository implements UserInterface{
     //CallableStatement
     private CallableStatement callSP;
     //ConexionDB
     private ConexionDB conexionDB 
             = ConexionDB.getInstanciaConexionDB();
-    
+    public UserRepository (){}
     @Override
     public void create(User user){
         try {
@@ -30,8 +31,10 @@ public class UserRepository
             
             callSP.close(); // Liberar los recurso utilizados
             
-        } catch (Exception e) {
-            
+        } catch (SQLException e) {
+            System.out.println("Error al crear el usuario");
+            System.out.println(e.getMessage());
+            e.printStackTrace();
         }
     }
     
